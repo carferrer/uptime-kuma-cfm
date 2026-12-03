@@ -1,3 +1,13 @@
+# Versión 2026.12.01 (2026-12-03)
+
+- Actualiza Uptime Kuma a 2.5.13 y alinea la adaptación de Ingress y SIP con esta versión ([#75](https://github.com/carferrer/uptime-kuma-cfm/pull/75)).
+- Actualiza Apprise a 2.3.0 ([#73](https://github.com/carferrer/uptime-kuma-cfm/pull/73)).
+- Actualiza la imagen base de Home Assistant Community Apps a 21.1.1 en amd64 y aarch64 ([#74](https://github.com/carferrer/uptime-kuma-cfm/pull/74)).
+- Corrige la compilación con Alpine actualizando py3-pip a 26.1.2-r1 y Python a 3.14.10-r2.
+- Coloca los paquetes fijados en líneas independientes para que Renovate detecte sus actualizaciones.
+
+**Cambios completos**: https://github.com/carferrer/uptime-kuma-cfm/compare/2026.11.09...2026.12.01
+
 # Versión 2026.11.09 (2026-11-19)
 
 ## What's Changed
