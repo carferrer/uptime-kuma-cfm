@@ -15,7 +15,7 @@ RUN apk add --no-cache 'musl>=1.2.6-r3' \
         iputils=20250605-r2 \
         nodejs=24.22.3-r0 \
         npm=11.12.1-r0 \
-        python3=3.14.10-r2 \
+        python3=3.14.11-r0 \
         setpriv=2.42.3-r1 \
         nginx \
     && mkdir -p /opt/uptime-kuma /run/nginx \
