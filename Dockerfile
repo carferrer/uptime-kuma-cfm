@@ -13,7 +13,7 @@ RUN apk add --no-cache 'musl>=1.2.6-r3' \
         py3-pip=26.1.2-r1 \
     && apk add --no-cache \
         iputils=20250605-r2 \
-        nodejs=24.22.3-r0 \
+        nodejs=24.24.0-r0 \
         npm=11.12.1-r0 \
         python3=3.14.10-r2 \
         setpriv=2.42.3-r1 \
