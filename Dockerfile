@@ -10,13 +10,13 @@ COPY adaptation /opt/ingress-adaptation/
 RUN apk add --no-cache 'musl>=1.2.6-r3' \
     && apk add --no-cache --virtual .build-dependencies \
         build-base=0.5-r4 \
-        py3-pip=26.1.2-r1 \
+        py3-pip=26.2.1-r1 \
     && apk add --no-cache \
         iputils=20250605-r2 \
-        nodejs=24.24.0-r0 \
-        npm=11.12.1-r0 \
+        nodejs=26.15.1-r0 \
+        npm=12.2.3-r0 \
         python3=3.14.11-r0 \
-        setpriv=2.42.3-r1 \
+        setpriv=2.42.4-r3 \
         nginx \
     && mkdir -p /opt/uptime-kuma /run/nginx \
     && curl --fail --location --silent --show-error "https://github.com/louislam/uptime-kuma/archive/refs/tags/${UPTIME_KUMA_VERSION}.tar.gz" \
