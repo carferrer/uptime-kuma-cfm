@@ -1,3 +1,13 @@
+# Versión 2026.12.20 (2026-12-20)
+
+- Actualiza Apprise a 2.4.0 para el envío de notificaciones y Python a 3.14.11 ([#77](https://github.com/carferrer/uptime-kuma-cfm/pull/77) y [#78](https://github.com/carferrer/uptime-kuma-cfm/pull/78)).
+- Actualiza la imagen base a 22.0.0 con Alpine 3.25. La versión final incluye Node.js 26.15.1, npm 12.2.3, py3-pip 26.2.1-r1 y setpriv 2.42.4-r3 ([#79](https://github.com/carferrer/uptime-kuma-cfm/pull/79) y [#80](https://github.com/carferrer/uptime-kuma-cfm/pull/80)).
+- Ajusta Renovate para consultar los repositorios de paquetes de Alpine 3.25.
+
+Uptime Kuma se mantiene en la versión 2.5.13.
+
+**Cambios completos**: https://github.com/carferrer/uptime-kuma-cfm/compare/2026.12.01...2026.12.20
+
 # Versión 2026.12.01 (2026-12-03)
 
 - Actualiza Uptime Kuma a 2.5.13 y alinea la adaptación de Ingress y SIP con esta versión ([#75](https://github.com/carferrer/uptime-kuma-cfm/pull/75)).
