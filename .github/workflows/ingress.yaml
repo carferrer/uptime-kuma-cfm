@@ -47,6 +47,9 @@ jobs:
           docker run --rm --network ingress-test --ip 172.30.32.4 \
             -v "$PWD/tests:/tests:ro" \
             --entrypoint node kuma-ingress-preview /tests/smoke.cjs denied
+      - name: Test Ingress through Home Assistant Core 2026.12
+        timeout-minutes: 8
+        run: bash tests/ha-core/run.sh
       - name: Browser routing regression
         timeout-minutes: 5
         run: |
@@ -86,6 +89,6 @@ jobs:
       - name: Clean up
         if: always()
         run: |
-          docker rm -f kuma-preview kuma-old supervisor || true
+          docker rm -f ha-core-ci kuma-preview kuma-old supervisor || true
           docker network rm ingress-test || true
           docker volume rm kuma-upgrade-data || true
