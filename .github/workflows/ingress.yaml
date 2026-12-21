@@ -8,6 +8,7 @@ on:
       - "adaptation/**"
       - "rootfs/**"
       - "tests/**"
+      - "renovate.json"
       - ".github/workflows/ingress.yaml"
   workflow_dispatch:
 permissions:
@@ -19,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Test adaptation helpers
-        run: node --test tests/adaptation.test.mjs tests/socket-ready.test.cjs tests/sip-options-probe.test.cjs
+        run: node --test tests/adaptation.test.mjs tests/socket-ready.test.cjs tests/sip-options-probe.test.cjs tests/ha-core/renovate.test.cjs
       - name: Build test image (never publish)
         run: docker build -t kuma-ingress-preview .
       - name: Start isolated test instance
@@ -47,7 +48,7 @@ jobs:
           docker run --rm --network ingress-test --ip 172.30.32.4 \
             -v "$PWD/tests:/tests:ro" \
             --entrypoint node kuma-ingress-preview /tests/smoke.cjs denied
-      - name: Test Ingress through Home Assistant Core 2026.12
+      - name: Test Ingress through Home Assistant Core
         timeout-minutes: 8
         run: bash tests/ha-core/run.sh
       - name: Browser routing regression
