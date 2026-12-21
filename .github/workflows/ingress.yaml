@@ -20,7 +20,18 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Test adaptation helpers
-        run: node --test tests/adaptation.test.mjs tests/socket-ready.test.cjs tests/sip-options-probe.test.cjs tests/ha-core/renovate.test.cjs
+        shell: bash
+        run: |
+          # Run the double-application check against the same source tag as the image.
+          version=$(awk -F'"' '/^ARG UPTIME_KUMA_VERSION=/ {print $2}' Dockerfile)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          export UPSTREAM_DIR="$RUNNER_TEMP/kuma-upstream"
+          mkdir -p "$UPSTREAM_DIR"
+          curl --fail --location --silent --show-error --retry 3 \
+            "https://github.com/louislam/uptime-kuma/archive/refs/tags/${version}.tar.gz" \
+            -o "$RUNNER_TEMP/kuma-upstream.tar.gz"
+          tar -xzf "$RUNNER_TEMP/kuma-upstream.tar.gz" --strip-components=1 -C "$UPSTREAM_DIR"
+          node --test tests/adaptation.test.mjs tests/socket-ready.test.cjs tests/sip-options-probe.test.cjs tests/ha-core/renovate.test.cjs
       - name: Build test image (never publish)
         run: docker build -t kuma-ingress-preview .
       - name: Start isolated test instance
