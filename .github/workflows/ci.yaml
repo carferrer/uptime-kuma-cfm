@@ -15,6 +15,7 @@ on:
       - rootfs/**
       - adaptation/**
       - config.yaml
+      - tests/ha-core/run.sh
       - .github/workflows/ci.yaml
   workflow_dispatch:
 
