@@ -1,2 +1,2 @@
-apprise==2.4.0
+apprise==2.5.1
 paho-mqtt==2.2.0
